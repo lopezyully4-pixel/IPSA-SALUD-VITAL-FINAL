@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPS San Vicente - Ciclo de Vida de los Datos en Salud</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .step-active {
+            border-color: #10b981;
+            background-color: #ecfdf5;
+            transform: scale(1.02);
+        }
+        .step-inactive {
+            border-color: #e5e7eb;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-teal-800 to-indigo-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-2 md:mb-0">
+                <div class="bg-teal-500 p-2 rounded-lg text-white">
+                    <i data-lucide="activity" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight">IPS San Vicente Salud Vital S.A.S.</h1>
+                    <p class="text-xs text-teal-300 font-semibold uppercase tracking-wider">Estrategia de Transformación Digital & Calidad</p>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex flex-wrap justify-center gap-1 sm:gap-2">
+                <button onclick="switchTab('lifecycle')" id="btn-lifecycle" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold rounded-lg transition duration-200 bg-teal-500 text-white shadow-md">
+                    <span class="flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Ciclo del Dato</span>
+                </button>
+                <button onclick="switchTab('diagnosis')" id="btn-diagnosis" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold rounded-lg transition duration-200 text-teal-100 hover:bg-teal-700/50">
+                    <span class="flex items-center gap-1.5"><i data-lucide="clipboard-check" class="w-4 h-4"></i> Plan San Vicente</span>
+                </button>
+                <button onclick="switchTab('simulator')" id="btn-simulator" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold rounded-lg transition duration-200 text-teal-100 hover:bg-teal-700/50">
+                    <span class="flex items-center gap-1.5"><i data-lucide="sliders" class="w-4 h-4"></i> Simulador de Calidad</span>
+                </button>
+                <button onclick="switchTab('legislation')" id="btn-legislation" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold rounded-lg transition duration-200 text-teal-100 hover:bg-teal-700/50">
+                    <span class="flex items-center gap-1.5"><i data-lucide="scale" class="w-4 h-4"></i> Marco Legal</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+        
+        <!-- SECTION 1: LIFECYCLE (INFOGRAFÍA INTERACTIVA) -->
+        <section id="tab-lifecycle" class="tab-content block transition-all duration-300">
+            <!-- Banner Introductorio -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8 flex flex-col md:flex-row items-center gap-6">
+                <div class="md:w-2/3">
+                    <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Ecosistema SUIS</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Ciclo de Vida de los Datos en una IPS</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                        Los datos de salud transitan un camino riguroso desde el momento de la atención del paciente hasta convertirse en políticas públicas. Selecciona cada fase para explorar los requerimientos, estándares (RIPS, CIE-10, CUPS) y las herramientas de validación del Ministerio de Salud.
+                    </p>
+                </div>
+                <div class="md:w-1/3 flex justify-center">
+                    <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl text-center shadow-sm w-full">
+                        <div class="text-3xl font-black text-indigo-600" id="step-counter">1 / 6</div>
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Fase del Ciclo</div>
+                        <div class="text-sm font-extrabold text-indigo-900 mt-1" id="step-title-summary">Captura y Generación</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pipeline Visual del Ciclo de Vida -->
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-3 sm:gap-4 mb-8">
+                <!-- Step 1 -->
+                <button onclick="selectStep(1)" id="step-tab-1" class="step-card step-active border-2 rounded-xl p-3 sm:p-4 text-left transition duration-200 shadow-sm flex flex-col justify-between min-h-[110px]">
+                    <div class="flex justify-between items-center w-full">
+                        <span class="bg-teal-500 text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">1</span>
+                        <i data-lucide="heart-handshake" class="text-teal-600 w-5 h-5"></i>
+                    </div>
+                    <span class="font-extrabold text-xs sm:text-sm text-slate-800 mt-3 block leading-tight">Captura y Generación</span>
+                </button>
+                <!-- Step 2 -->
+                <button onclick="selectStep(2)" id="step-tab-2" class="step-card step-inactive border-2 rounded-xl p-3 sm:p-4 text-left transition duration-200 shadow-sm flex flex-col justify-between min-h-[110px]">
+                    <div class="flex justify-between items-center w-full">
+                        <span class="bg-slate-300 text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">2</span>
+                        <i data-lucide="binary" class="text-slate-400 w-5 h-5"></i>
+                    </div>
+                    <span class="font-extrabold text-xs sm:text-sm text-slate-500 mt-3 block leading-tight">Estandarización y Codificación</span>
+                </button>
+                <!-- Step 3 -->
+                <button onclick="selectStep(3)" id="step-tab-3" class="step-card step-inactive border-2 rounded-xl p-3 sm:p-4 text-left transition duration-200 shadow-sm flex flex-col justify-between min-h-[110px]">
+                    <div class="flex justify-between items-center w-full">
+                        <span class="bg-slate-300 text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">3</span>
+                        <i data-lucide="shield-alert" class="text-slate-400 w-5 h-5"></i>
+                    </div>
+                    <span class="font-extrabold text-xs sm:text-sm text-slate-500 mt-3 block leading-tight">Validación y Depuración</span>
+                </button>
+                <!-- Step 4 -->
+                <button onclick="selectStep(4)" id="step-tab-4" class="step-card step-inactive border-2 rounded-xl p-3 sm:p-4 text-left transition duration-200 shadow-sm flex flex-col justify-between min-h-[110px]">
+                    <div class="flex justify-between items-center w-full">
+                        <span class="bg-slate-300 text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">4</span>
+                        <i data-lucide="upload-cloud" class="text-slate-400 w-5 h-5"></i>
+                    </div>
+                    <span class="font-extrabold text-xs sm:text-sm text-slate-500 mt-3 block leading-tight">Transmisión a PISIS</span>
+                </button>
+                <!-- Step 5 -->
+                <button onclick="selectStep(5)" id="step-tab-5" class="step-card step-inactive border-2 rounded-xl p-3 sm:p-4 text-left transition duration-200 shadow-sm flex flex-col justify-between min-h-[110px]">
+                    <div class="flex justify-between items-center w-full">
+                        <span class="bg-slate-300 text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">5</span>
+                        <i data-lucide="database" class="text-slate-400 w-5 h-5"></i>
+                    </div>
+                    <span class="font-extrabold text-xs sm:text-sm text-slate-500 mt-3 block leading-tight">Consolidación (SISPRO)</span>
+                </button>
+                <!-- Step 6 -->
+                <button onclick="selectStep(6)" id="step-tab-6" class="step-card step-inactive border-2 rounded-xl p-3 sm:p-4 text-left transition duration-200 shadow-sm flex flex-col justify-between min-h-[110px]">
+                    <div class="flex justify-between items-center w-full">
+                        <span class="bg-slate-300 text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">6</span>
+                        <i data-lucide="trending-up" class="text-slate-400 w-5 h-5"></i>
+                    </div>
+                    <span class="font-extrabold text-xs sm:text-sm text-slate-500 mt-3 block leading-tight">Uso Clínico y Calidad SICS</span>
+                </button>
+            </div>
+
+            <!-- Detalle de la Fase seleccionada -->
+            <div id="step-content-box" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8">
+                <!-- Dinámicamente modificado por Javascript -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: CASO SAN VICENTE (DIAGNOSIS & ROADMAP) -->
+        <section id="tab-diagnosis" class="tab-content hidden transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Diagnóstico del Problema -->
+                <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-black text-xl text-slate-900 flex items-center gap-2 border-b pb-3 border-slate-100">
+                        <i data-lucide="alert-triangle" class="text-amber-500"></i> Diagnóstico de Falencias
+                    </h3>
+                    <p class="text-slate-600 mt-3 text-sm">
+                        La IPS <strong>San Vicente Salud Vital S.A.S.</strong> presenta las siguientes brechas operativas críticas identificadas a partir de las alertas de Supersalud:
+                    </p>
+
+                    <!-- Lista de Hallazgos -->
+                    <div class="space-y-4 mt-6">
+                        <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                            <span class="text-xs font-bold text-red-700 uppercase tracking-widest block">Hallazgo 1</span>
+                            <span class="font-extrabold text-sm text-slate-900 mt-1 block">Subregistro de Salud Pública (EISP)</span>
+                            <span class="text-slate-600 text-xs mt-1 block">Omisiones críticas en reportes de interés epidemiológico al SIVIGILA, impidiendo la vigilancia territorial en el Meta.</span>
+                        </div>
+                        <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                            <span class="text-xs font-bold text-red-700 uppercase tracking-widest block">Hallazgo 2</span>
+                            <span class="font-extrabold text-sm text-slate-900 mt-1 block">Uso de Ofimática Básica</span>
+                            <span class="text-slate-600 text-xs mt-1 block">Consolidación manual de RIPS en hojas de cálculo de Excel por áreas aisladas. Alta probabilidad de adulteración o error.</span>
+                        </div>
+                        <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                            <span class="text-xs font-bold text-red-700 uppercase tracking-widest block">Hallazgo 3</span>
+                            <span class="font-extrabold text-sm text-slate-900 mt-1 block">Violación del Habeas Data (Ley 1581)</span>
+                            <span class="text-slate-600 text-xs mt-1 block">Falta de consentimiento del titular explícito para reporte y almacenamiento de datos sensibles (salud), y debilidades en seguridad clínica.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plan de Actualización y Roadmap -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <h3 class="font-black text-xl text-slate-900 flex items-center gap-2 border-b pb-3 border-slate-100">
+                            <i data-lucide="map" class="text-emerald-500"></i> Plan de Actualización Operativa (Roadmap)
+                        </h3>
+                        
+                        <!-- Timeline -->
+                        <div class="mt-6 space-y-6 relative before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+                            <!-- Fase 1 -->
+                            <div class="flex items-start gap-4 relative">
+                                <div class="w-9 h-9 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-extrabold flex items-center justify-center z-10 shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-sm sm:text-base text-slate-900">Actualización y Depuración de la Historia Clínica (Res. 1995/1999)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                        Estandarizar el registro clínico electrónico en urgencias, hospitalización y consulta externa. Implementar campos obligatorios que impidan guardar registros sin diagnósticos codificados en <strong>CIE-10</strong> y procedimientos en <strong>CUPS</strong>.
+                                    </p>
+                                    <span class="bg-emerald-50 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded border border-emerald-100 mt-2 inline-block">Mes 1 - Operativo</span>
+                                </div>
+                            </div>
+                            <!-- Fase 2 -->
+                            <div class="flex items-start gap-4 relative">
+                                <div class="w-9 h-9 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-extrabold flex items-center justify-center z-10 shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-sm sm:text-base text-slate-900">Automatización de RIPS y Despliegue de Firma Digital (PISIS)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                        Migrar de la consolidación ofimática en Excel hacia un módulo de exportación automática XML/CSV compatible con las validaciones de la plataforma <strong>PISIS</strong> del Ministerio de Salud. Desplegar autenticación digital y firma del representante legal.
+                                    </p>
+                                    <span class="bg-emerald-50 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded border border-emerald-100 mt-2 inline-block">Mes 2 - Tecnológico</span>
+                                </div>
+                            </div>
+                            <!-- Fase 3 -->
+                            <div class="flex items-start gap-4 relative">
+                                <div class="w-9 h-9 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-extrabold flex items-center justify-center z-10 shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-sm sm:text-base text-slate-900">Mitigación Legal y Consentimiento de Protección de Datos (Ley 1581)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                        Diseñar e incorporar el formato físico/digital de consentimiento informado para el tratamiento de datos sensibles. Capacitar a los digitadores sobre el manejo de la reserva de la historia clínica.
+                                    </p>
+                                    <span class="bg-emerald-50 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded border border-emerald-100 mt-2 inline-block">Mes 3 - Jurídico</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plan de Capacitación del Personal -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
+                        <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-12 translate-y-12">
+                            <i data-lucide="graduation-cap" class="w-64 h-64"></i>
+                        </div>
+                        <span class="bg-teal-500/20 text-teal-300 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Capacitación y Cultura</span>
+                        <h3 class="text-xl font-bold mt-2">Plan Integral de Educación en Datos</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
+                            Diseñamos una matriz de entrenamiento para erradicar el desconocimiento sobre las implicaciones del mal reporte normativo (Ley 1122 - multas de hasta 2.000 SMLMV):
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                            <div class="bg-white/5 border border-white/10 p-3 rounded-xl">
+                                <h5 class="font-bold text-sm text-teal-400">Personal Clínico (Médicos y Enfermeros)</h5>
+                                <p class="text-xs text-slate-400 mt-1">Manejo óptimo del registro primario (Res. 1995/1999) y la obligatoriedad de codificar según catálogos oficiales.</p>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-3 rounded-xl">
+                                <h5 class="font-bold text-sm text-teal-400">Personal de Facturación e IT</h5>
+                                <p class="text-xs text-slate-400 mt-1">Uso de herramientas de validación técnica antes de la carga en PISIS para evitar rechazos en el SICS.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SIMULADOR DE INDICADORES (RESOLUCIÓN 256) -->
+        <section id="tab-simulator" class="tab-content hidden transition-all duration-300">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-8 shadow-sm">
+                <h3 class="font-black text-2xl text-slate-900">Analizador y Simulador de Indicadores SICS</h3>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    Simula los resultados operacionales de la IPS San Vicente. Mueve los controles para ver el impacto en la calificación oficial de calidad y la priorización de acciones correctivas del Ministerio de Salud.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Controles del Simulador -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                    <h4 class="font-bold text-lg text-slate-900 border-b pb-2 border-slate-100 flex items-center gap-2">
+                        <i data-lucide="sliders" class="text-teal-600"></i> Ajustar Resultados Mensuales
+                    </h4>
+
+                    <!-- Control 1 -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="font-bold text-sm text-slate-700">Oportunidad de Cita Medicina General (Días)</label>
+                            <span class="text-indigo-600 font-extrabold text-sm" id="val-oportunidad">3.5 días</span>
+                        </div>
+                        <input type="range" id="input-oportunidad" min="1" max="15" step="0.5" value="3.5" oninput="calculateSimulator()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600">
+                        <span class="text-[10px] text-slate-400 mt-1 block">Meta SICS: Menor a 3 días es Excelente (Verde), Mayor a 5 días es Alerta (Rojo).</span>
+                    </div>
+
+                    <!-- Control 2 -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="font-bold text-sm text-slate-700">Tasa de Satisfacción Global del Usuario (%)</label>
+                            <span class="text-indigo-600 font-extrabold text-sm" id="val-satisfaccion">88%</span>
+                        </div>
+                        <input type="range" id="input-satisfaccion" min="50" max="100" step="1" value="88" oninput="calculateSimulator()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600">
+                        <span class="text-[10px] text-slate-400 mt-1 block">Meta SICS: Mayor al 90% es Excelente. Menor al 80% es Alerta Crítica.</span>
+                    </div>
+
+                    <!-- Control 3 -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="font-bold text-sm text-slate-700">Proporción de Rechazos Técnicos en PISIS (%)</label>
+                            <span class="text-indigo-600 font-extrabold text-sm" id="val-rechazo">4.2%</span>
+                        </div>
+                        <input type="range" id="input-rechazo" min="0" max="25" step="0.1" value="4.2" oninput="calculateSimulator()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600">
+                        <span class="text-[10px] text-slate-400 mt-1 block">Estándar Operativo: Menor al 1% de registros rechazados. Mayor al 5% genera Alerta de IVC.</span>
+                    </div>
+
+                    <!-- Control 4 -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="font-bold text-sm text-slate-700">Tasa de Reingreso de Pacientes Obstétricas (por 100 egresos)</label>
+                            <span class="text-indigo-600 font-extrabold text-sm" id="val-obstetrica">1.8</span>
+                        </div>
+                        <input type="range" id="input-obstetrica" min="0" max="10" step="0.1" value="1.8" oninput="calculateSimulator()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600">
+                        <span class="text-[10px] text-slate-400 mt-1 block">Meta de Seguridad del Paciente: Mantener por debajo de 1.5 egresos.</span>
+                    </div>
+                </div>
+
+                <!-- Resultados e Indicador Agregado -->
+                <div class="lg:col-span-1 flex flex-col gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex-1 flex flex-col justify-between">
+                        <h4 class="font-bold text-lg text-slate-900 border-b pb-2 border-slate-100">Estado del Desempeño</h4>
+                        
+                        <div class="text-center my-6">
+                            <div class="inline-flex p-4 rounded-full" id="sim-badge-bg">
+                                <i data-lucide="check-circle" class="w-16 h-16" id="sim-badge-icon"></i>
+                            </div>
+                            <h2 class="text-2xl font-black mt-4" id="sim-status-title">Estable</h2>
+                            <p class="text-slate-600 text-xs sm:text-sm mt-1" id="sim-status-desc">La IPS San Vicente opera dentro de rangos tolerables de calidad, pero requiere depurar rechazos.</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Acción Recomendada del Ministerio:</span>
+                            <p class="text-xs text-slate-700 mt-1 font-semibold" id="sim-action-text">Se debe continuar con el monitoreo interno y la depuración del dato.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: MARCO LEGAL Y NORMATIVO -->
+        <section id="tab-legislation" class="tab-content hidden transition-all duration-300">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">Ley Obligatoria</span>
+                            <i data-lucide="book-open" class="text-blue-500 w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-base text-slate-900 mt-4">Resolución 1995 de 1999</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            Regula de manera exclusiva el manejo, diligenciamiento, custodia y conservación de la <strong>Historia Clínica</strong> en Colombia. Es el soporte para garantizar la veracidad del RIPS.
+                        </p>
+                    </div>
+                    <div class="border-t pt-3 mt-4 flex items-center justify-between text-xs text-slate-500">
+                        <span>Emisor: MinSalud</span>
+                        <span class="font-bold text-blue-600">Vigente</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded">Decreto Compilatorio</span>
+                            <i data-lucide="archive" class="text-indigo-500 w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-base text-slate-900 mt-4">Decreto 780 de 2016</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            Decreto Único Reglamentario del Sector Salud. Compila todas las obligaciones operativas del <strong>SUIS</strong>, RIPS y plataformas de interoperabilidad.
+                        </p>
+                    </div>
+                    <div class="border-t pt-3 mt-4 flex items-center justify-between text-xs text-slate-500">
+                        <span>Emisor: Presidencia</span>
+                        <span class="font-bold text-indigo-600">Compilado</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-1 rounded">Resolución de Calidad</span>
+                            <i data-lucide="check-square" class="text-emerald-500 w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-base text-slate-900 mt-4">Resolución 256 de 2016</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            Dicta disposiciones sobre el <strong>Sistema de Información para la Calidad en Salud (SICS)</strong>. Define indicadores clave para medir la satisfacción y efectividad.
+                        </p>
+                    </div>
+                    <div class="border-t pt-3 mt-4 flex items-center justify-between text-xs text-slate-500">
+                        <span>Emisor: MinSalud</span>
+                        <span class="font-bold text-emerald-600">Estructurante</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-1 rounded">Ley de Protección</span>
+                            <i data-lucide="lock" class="text-red-500 w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-base text-slate-900 mt-4">Ley 1581 de 2012</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            Ley de <strong>Habeas Data</strong>. Aplica rigurosamente a los datos de salud considerados <strong>datos sensibles</strong>. Requiere consentimiento explícito firmado del titular.
+                        </p>
+                    </div>
+                    <div class="border-t pt-3 mt-4 flex items-center justify-between text-xs text-slate-500">
+                        <span>Emisor: Congreso</span>
+                        <span class="font-bold text-red-600">Fundamental</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded">Ley del Sector</span>
+                            <i data-lucide="activity" class="text-amber-500 w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-base text-slate-900 mt-4">Ley 1122 de 2007</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            Crea y formaliza la arquitectura del <strong>SUIS</strong> y la obligatoriedad del reporte. Faculta a la Superintendencia Nacional de Salud para imponer multas severas por el mal reporte.
+                        </p>
+                    </div>
+                    <div class="border-t pt-3 mt-4 flex items-center justify-between text-xs text-slate-500">
+                        <span>Emisor: Congreso</span>
+                        <span class="font-bold text-amber-600">Sancionatoria</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2 py-1 rounded">Ley Estatutaria</span>
+                            <i data-lucide="shield" class="text-teal-500 w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-extrabold text-base text-slate-900 mt-4">Ley Estatutaria 1751 de 2015</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            Consagra el derecho fundamental a la salud. Establece que la calidad de los datos es obligatoria para garantizar la integridad en la toma de decisiones asistenciales.
+                        </p>
+                    </div>
+                    <div class="border-t pt-3 mt-4 flex items-center justify-between text-xs text-slate-500">
+                        <span>Emisor: Congreso</span>
+                        <span class="font-bold text-teal-600">Estatutaria</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs sm:text-sm border-t border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-center sm:text-left">
+                <p class="font-bold text-slate-200">Universidad Asturias - Posgrado de Salud</p>
+                <p class="mt-1">Caso Académico: Implementación Operativa y SICS IPS San Vicente S.A.S.</p>
+            </div>
+            <div class="text-center sm:text-right text-[11px] sm:text-xs">
+                <p>&copy; 2026. Todos los derechos reservados. REDSUMMA Education.</p>
+                <p class="mt-1">Preparado bajo estándares de la República de Colombia - MinSalud.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            // Show active tab
+            const target = document.getElementById('tab-' + tabId);
+            target.classList.remove('hidden');
+            target.classList.add('block');
+
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold rounded-lg transition duration-200 text-teal-100 hover:bg-teal-700/50";
+            });
+            // Activate current button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "tab-btn px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold rounded-lg transition duration-200 bg-teal-500 text-white shadow-md";
+        }
+
+        // Steps Interactive Infographic Database
+        const stepsData = {
+            1: {
+                title: "Captura y Generación",
+                icon: "heart-handshake",
+                desc: "Los datos de salud nacen en el momento en que el usuario interactúa con la IPS (Urgencias, Hospitalización, Consulta Externa). La veracidad y completitud de este registro inicial es de vital importancia.",
+                highlights: [
+                    "<strong>Historia Clínica (Res. 1995/1999):</strong> Es el documento privado y confidencial que registra de manera unificada la atención brindada al paciente.",
+                    "<strong>Habeas Data Clínico (Ley 1581/2012):</strong> Se requiere el consentimiento informado del titular del dato sensible antes de procesar su información.",
+                    "<strong>Procedimiento:</strong> El médico u odontólogo captura la impresión diagnóstica en tiempo real, evitando consolidaciones manuales posteriores."
+                ],
+                source: "Historia Clínica (HIS) / Formularios de Admisión de Urgencias",
+                regulatoryBg: "Resolución 1995 de 1999",
+                tip: "La IPS San Vicente debe prohibir los registros físicos y obligar al uso de plantillas estructuradas de HCE para erradicar inconsistencias iniciales."
+            },
+            2: {
+                title: "Estandarización y Codificación",
+                icon: "binary",
+                desc: "Para que un dato de salud sea legible por otras plataformas, debe ser codificado según catálogos y diccionarios estandarizados nacionales e internacionales.",
+                highlights: [
+                    "<strong>CIE-10:</strong> Clasificación Internacional de Enfermedades utilizada de manera exclusiva para registrar e interoperar los diagnósticos médicos.",
+                    "<strong>CUPS:</strong> Clasificación Única de Procedimientos en Salud. Homologa los exámenes y servicios médicos prestados.",
+                    "<strong>ATC:</strong> Clasificación Anatómica Terapéutica Química de medicamentos (fundamental para la trazabilidad y MIPRES)."
+                ],
+                source: "Sistemas Clínicos de la IPS / Diccionarios de Datos Oficiales",
+                regulatoryBg: "Decreto 780 de 2016 y Resoluciones CUPS vigentes",
+                tip: "San Vicente debe configurar su sistema clínico para que asocie de forma automática el CIE-10 a los diagnósticos obstétricos y pediátricos."
+            },
+            3: {
+                title: "Validación y Depuración",
+                icon: "shield-alert",
+                desc: "Antes de enviar la información al nivel central, la IPS debe ejecutar controles técnicos y protocolos de depuración interna para descartar errores y advertencias de lógica clínica.",
+                highlights: [
+                    "<strong>Validación Estructural:</strong> El archivo (RIPS/CSV) debe respetar estrictamente separadores de columnas, tipos de datos, longitudes y campos obligatorios.",
+                    "<strong>Validación Lógica:</strong> Verificar consistencias. Por ejemplo, que la edad del paciente corresponda con el tipo de procedimiento obstétrico o pediátrico realizado.",
+                    "<strong>Depuración de Duplicidades:</strong> Identificar y eliminar registros repetidos que alteren las estadísticas de oportunidad e infecciones."
+                ],
+                source: "Software Interno de la IPS / Herramientas de Pre-validación del MinSalud",
+                regulatoryBg: "Resolución 256 de 2016 - Directrices de Calidad del Dato",
+                tip: "Desplegar un pre-validador informático interno impedirá el reprocesamiento manual y reducirá a cero las alarmas de Supersalud."
+            },
+            4: {
+                title: "Transmisión y Carga (PISIS)",
+                icon: "upload-cloud",
+                desc: "PISIS es la Plataforma de Intercambio de Información en Salud del Ministerio. Es el único canal seguro y certificado para la transmisión de archivos estructurados de salud en el país.",
+                highlights: [
+                    "<strong>Canales Oficiales:</strong> No se admite el envío por correo electrónico u ofimática simple. Debe cargarse en el Portal de Integración de SISPRO.",
+                    "<strong>Firma Digital:</strong> Requiere certificados digitales vigentes del representante legal de la IPS para garantizar el no repudio.",
+                    "<strong>Acuse de Recibo:</strong> PISIS entrega de manera inmediata un número de radicado y sello de tiempo de la carga efectuada."
+                ],
+                source: "Portal PISIS Cliente / Módulos de Transmisión del MinSalud",
+                regulatoryBg: "Decreto 780 de 2016 - Parte de Intercambio Seguro",
+                tip: "Para evitar la extemporaneidad (causa de multas graves), la IPS debe automatizar el cargue en la primera semana de cada mes."
+            },
+            5: {
+                title: "Consolidación (SISPRO)",
+                icon: "database",
+                desc: "El SISPRO (Sistema Integral de Información de la Protección Social) centraliza la información nacional, cruzando datos de RIPS, RUAF, PILA y SIVIGILA para conformar la gran base de datos nacional en salud.",
+                highlights: [
+                    "<strong>Validación Cruzada:</strong> SISPRO cruza los reportes de atención (RIPS) con la afiliación del ciudadano (RUAF) y el pago de aportes (PILA).",
+                    "<strong>Integridad Territorial:</strong> Consolida datos a nivel municipal, departamental y nacional para detectar disparidades.",
+                    "<strong>Interoperabilidad:</strong> Se conecta con el DANE y el INS para actualizar las bases de mortalidad y brotes epidemiológicos."
+                ],
+                source: "Bodega de Datos de la Protección Social (SISPRO / BDUA)",
+                regulatoryBg: "Leyes 1122 de 2007 y 1438 de 2011",
+                tip: "La integración con SISPRO garantiza que la IPS San Vicente reciba las transferencias económicas oportunas de la UPC sin bloqueos por inconsistencia."
+            },
+            6: {
+                title: "Uso Clínico y Calidad SICS",
+                icon: "trending-up",
+                desc: "Los datos recopilados por el SICS (Sistema de Información para la Calidad en Salud) bajo la Resolución 256 de 2016 se traducen en indicadores que impulsan el mejoramiento continuo de la atención.",
+                highlights: [
+                    "<strong>Indicadores Obligatorios:</strong> Mide oportunidad en asignación de citas, tasa de satisfacción del usuario, reingreso de pacientes y eventos adversos.",
+                    "<strong>Gobernanza del Dato:</strong> El dato retorna a la IPS en forma de tableros de control de calidad para que la gerencia diseñe planes de mejora basados en evidencia.",
+                    "<strong>Vigilancia y Control:</strong> El Ministerio de Salud y la Supersalud califican a las IPS basándose en estos indicadores oficiales (SICS)."
+                ],
+                source: "Tableros de Control del SICS / Planes de Mejoramiento de la IPS",
+                regulatoryBg: "Resolución 256 de 2016",
+                tip: "Utilizar las desviaciones de los indicadores como justificación de inversiones clínicas permitirá a la IPS San Vicente un mejoramiento continuo real."
+            }
+        };
+
+        function selectStep(stepId) {
+            // Update active state of steps Visual cards
+            document.querySelectorAll('.step-card').forEach((el, index) => {
+                const sNum = index + 1;
+                const card = document.getElementById('step-tab-' + sNum);
+                const badge = card.querySelector('span');
+                const icon = card.querySelector('i');
+                if (sNum === stepId) {
+                    card.className = "step-card step-active border-2 rounded-xl p-3 sm:p-4 text-left transition duration-200 shadow-sm flex flex-col justify-between min-h-[110px]";
+                    badge.className = "bg-teal-500 text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center";
+                    if (icon) icon.className = "text-teal-600 w-5 h-5";
+                } else {
+                    card.className = "step-card step-inactive border-2 rounded-xl p-3 sm:p-4 text-left transition duration-200 shadow-sm flex flex-col justify-between min-h-[110px]";
+                    badge.className = "bg-slate-300 text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center";
+                    if (icon) icon.className = "text-slate-400 w-5 h-5";
+                }
+            });
+
+            // Update details
+            const data = stepsData[stepId];
+            document.getElementById('step-counter').innerText = stepId + " / 6";
+            document.getElementById('step-title-summary').innerText = data.title;
+
+            let highlightsHtml = "";
+            data.highlights.forEach(hl => {
+                highlightsHtml += `<li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                    <span class="text-teal-500 mt-1 shrink-0"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+                    <span>${hl}</span>
+                </li>`;
+            });
+
+            const contentHtml = `
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-2/3">
+                        <div class="flex items-center gap-3">
+                            <span class="p-2.5 bg-teal-100 text-teal-800 rounded-xl">
+                                <i data-lucide="${data.icon}" class="w-6 h-6"></i>
+                            </span>
+                            <h3 class="font-extrabold text-xl sm:text-2xl text-slate-900">${data.title}</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">${data.desc}</p>
+                        
+                        <h4 class="font-bold text-slate-900 text-sm mt-6 mb-3 uppercase tracking-wider">Conceptos y Requerimientos Clave:</h4>
+                        <ul class="space-y-3">
+                            ${highlightsHtml}
+                        </ul>
+                    </div>
+
+                    <div class="lg:w-1/3 space-y-6">
+                        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl shadow-sm">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Fuente Principal:</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-800 mt-1 block">${data.source}</span>
+                            
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mt-4">Soporte Regulatorio:</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-800 mt-1 block">${data.regulatoryBg}</span>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl shadow-sm">
+                            <span class="text-xs font-bold text-amber-800 flex items-center gap-1"><i data-lucide="lightbulb" class="w-4 h-4"></i> Recomendación para IPS San Vicente:</span>
+                            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed font-semibold">${data.tip}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('step-content-box').innerHTML = contentHtml;
+            lucide.createIcons();
+        }
+
+        // Simulator Logic
+        function calculateSimulator() {
+            const oportunidad = parseFloat(document.getElementById('input-oportunidad').value);
+            const satisfaccion = parseInt(document.getElementById('input-satisfaccion').value);
+            const rechazo = parseFloat(document.getElementById('input-rechazo').value);
+            const obstetrica = parseFloat(document.getElementById('input-obstetrica').value);
+
+            // Update UI Labels
+            document.getElementById('val-oportunidad').innerText = oportunidad + " días";
+            document.getElementById('val-satisfaccion').innerText = satisfaccion + "%";
+            document.getElementById('val-rechazo').innerText = rechazo + "%";
+            document.getElementById('val-obstetrica').innerText = obstetrica;
+
+            // Score calculation logic
+            let score = 0; // 0 is perfect, higher is worse
+            if (oportunidad > 3.0) score += (oportunidad - 3.0) * 1.5;
+            if (satisfaccion < 90) score += (90 - satisfaccion) * 1.2;
+            if (rechazo > 1.0) score += (rechazo - 1.0) * 2;
+            if (obstetrica > 1.5) score += (obstetrica - 1.5) * 3;
+
+            const badgeBg = document.getElementById('sim-badge-bg');
+            const badgeIcon = document.getElementById('sim-badge-icon');
+            const statusTitle = document.getElementById('sim-status-title');
+            const statusDesc = document.getElementById('sim-status-desc');
+            const actionText = document.getElementById('sim-action-text');
+
+            if (score < 5) {
+                // EXCELLENT (GREEN)
+                badgeBg.className = "inline-flex p-4 rounded-full bg-emerald-100 text-emerald-600";
+                badgeIcon.setAttribute('data-lucide', 'check-circle');
+                statusTitle.innerText = "Excelente (Verde)";
+                statusTitle.className = "text-2xl font-black mt-4 text-emerald-600";
+                statusDesc.innerText = "Felicidades. San Vicente cumple con excelencia técnica y de seguridad del paciente del SICS.";
+                actionText.innerText = "Mantener controles internos vigentes e incentivar al personal para sostener los altos estándares de oportunidad.";
+            } else if (score < 15) {
+                // WARNING (AMBER)
+                badgeBg.className = "inline-flex p-4 rounded-full bg-amber-100 text-amber-600";
+                badgeIcon.setAttribute('data-lucide', 'alert-circle');
+                statusTitle.innerText = "En Riesgo (Amarillo)";
+                statusTitle.className = "text-2xl font-black mt-4 text-amber-600";
+                statusDesc.innerText = "Alerta operativa leve. Existen desviaciones menores en oportunidad o rechazos técnicos en PISIS.";
+                actionText.innerText = "Revisar los módulos de pre-validación de RIPS en urgencias y optimizar la asignación de citas prioritarias.";
+            } else {
+                // ALARM (RED)
+                badgeBg.className = "inline-flex p-4 rounded-full bg-red-100 text-red-600";
+                badgeIcon.setAttribute('data-lucide', 'x-circle');
+                statusTitle.innerText = "Alerta Crítica (Rojo)";
+                statusTitle.className = "text-2xl font-black mt-4 text-red-600";
+                statusDesc.innerText = "Sancionable. Se identifican brechas severas de calidad en la prestación o rechazo recurrente en la carga de datos.";
+                actionText.innerText = "Activar plan de mejora inmediata con mesas técnicas, capacitación del personal de triage e implementar historia clínica obligatoria interoperable.";
+            }
+            lucide.createIcons();
+        }
+
+        // Initialize Web App
+        window.onload = function() {
+            selectStep(1);
+            calculateSimulator();
+        };
+    </script>
+</body>
+</html>
